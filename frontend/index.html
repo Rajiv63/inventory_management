@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Araiya Wellness ERP — Production & Inventory Management</title>
+    <meta name="description" content="Production-ready skincare and wellness inventory, batch formulation, and bidirectional traceability operating system." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        function disableInputWheel(e) {
+          if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'number') {
+            e.preventDefault();
+            e.stopPropagation();
+            e.target.blur();
+          }
+        }
+        window.addEventListener('wheel', disableInputWheel, { passive: false, capture: true });
+        document.addEventListener('wheel', disableInputWheel, { passive: false, capture: true });
+
+        document.addEventListener('focusin', function(e) {
+          if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'number') {
+            if (!e.target.__hasWheelHandler) {
+              e.target.__hasWheelHandler = true;
+              e.target.addEventListener('wheel', function(we) {
+                we.preventDefault();
+                we.stopPropagation();
+                e.target.blur();
+              }, { passive: false });
+            }
+          }
+        }, true);
+
+        document.addEventListener('keydown', function(e) {
+          var target = e.target;
+          if (target && target.tagName === 'INPUT' && target.type === 'number') {
+            var allowNegative = target.getAttribute('data-allow-negative') === 'true';
+            if (!allowNegative && (e.key === '-' || e.key === 'Minus')) {
+              e.preventDefault();
+            }
+            if (e.key === 'e' || e.key === 'E') {
+              e.preventDefault();
+            }
+            if (!allowNegative && (e.key === 'ArrowDown' || e.keyCode === 40)) {
+              var minVal = target.min !== '' ? parseFloat(target.min) : 0;
+              var currentVal = parseFloat(target.value);
+              if (!isNaN(currentVal) && currentVal <= minVal) {
+                e.preventDefault();
+              }
+            }
+          }
+        }, true);
+
+        document.addEventListener('paste', function(e) {
+          var target = e.target;
+          if (target && target.tagName === 'INPUT' && target.type === 'number') {
+            var allowNegative = target.getAttribute('data-allow-negative') === 'true';
+            if (!allowNegative) {
+              var clip = e.clipboardData || window.clipboardData;
+              var text = clip ? clip.getData('text') : '';
+              if (text && text.indexOf('-') !== -1) {
+                e.preventDefault();
+                var sanitized = text.replace(/-/g, '');
+                document.execCommand('insertText', false, sanitized);
+              }
+            }
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
